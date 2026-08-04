@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>Sykely | Psicología preventiva para la transición a la adultez</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect" />
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet" />
+  <!-- Tabler Icons -->
+  <link rel="stylesheet" href="https://unpkg.com/@tabler/icons-webfont@latest/dist/tabler-icons.min.css" />
+  <script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: "#333333",
+            accent: {
+              mint: "#A7D7C5",
+              peach: "#FFD4A1",
+              lavender: "#C4B2F2",
+              green: "#10b981",
+              orange: "#f97316"
+            },
+            "background-light": "#FFFCEF",
+          },
+          fontFamily: {
+            display: ["DM Serif Display", "serif"],
+            body: ["Inter", "sans-serif"],
+            script: ["Great Vibes", "cursive"]
+          },
+          borderRadius: {
+            DEFAULT: "1.5rem",
+            xl: "2.5rem"
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-background-light text-slate-800 font-body transition-colors duration-300">
+<!-- ============================================================
+     HEADER / NAV
+     ============================================================ -->
+<header class="max-w-screen-2xl mx-auto px-6 py-6 flex items-center justify-between sticky top-0 z-50 bg-background-light/80 backdrop-blur">
+  <!-- Logo + Eslogan -->
+  <div class="flex items-center gap-3">
+    <img src="img/logo_sykely.svg" class="w-[180px]" alt="Sykely">
+   
+ 
+  </div>
+
+  <!-- Navegación Desktop -->
+  <nav class="hidden md:flex items-center gap-1 bg-[#e6e4dc6b] p-2.5 rounded-full border border-[#cfcab470]">
+    <a href="#hero" class="px-4 rounded-full text-slate-600 hover:text-primary transition-colors text-sm font-medium" data-i18n="nav.home">Inicio</a>
+    <a href="#proceso" class="px-4  rounded-full text-slate-600 hover:text-primary transition-colors text-sm font-medium" data-i18n="nav.how">¿Cómo Funciona?</a>
+    <a href="#cursos" class="px-4 rounded-full text-slate-600 hover:text-primary transition-colors text-sm font-medium" data-i18n="nav.courses">Cursos</a>
+   
+    <a href="#sobre-sykely" class="px-4  rounded-full text-slate-600 hover:text-primary transition-colors text-sm font-medium" data-i18n="nav.about">Sobre Sykely</a>
+  
+    <a href="#contacto" class="px-4  rounded-full text-slate-600 hover:text-primary transition-colors text-sm font-medium" data-i18n="nav.community">Contacto</a>
+  </nav>
+
+  <!-- Botón Comenzar + Toggle idioma -->
+  <div class="flex items-center gap-3">
+    <!-- Botón Toggle Idioma -->
+    <button id="lang-toggle" class="px-2 py-2 rounded-full border-2 border-primary text-primary font-bold text-sm hover:bg-primary hover:text-white transition-all duration-300" data-i18n="nav.language">
+      en
+    </button>
+
+    <!-- Menu móvil (hamburger) -->
+    <button id="menu-toggle" class="md:hidden p-2.5 rounded-full hover:bg-slate-100 transition relative z-50" aria-label="Menú">
+      <i class="ti ti-menu-2 text-slate-900 text-2xl"></i>
+    </button>
+    
+    <!-- Botón EMPIEZA AQUÍ - OCULTO EN MÓVIL -->
+    <a href="#cta" class="hidden sm:inline-flex bg-gray-800 hover:bg-gray-700 text-white px-8 py-3 rounded-full font-bold   transition-all duration-300 transform hover:scale-105 hover:-translate-y-1 text-sm items-center gap-2" data-i18n="nav.cta">
+      <i class="ti ti-arrow-right text-base"></i>
+      <span>Empieza Aquí</span>
+    </a>
+  </div>
+</header>
+
+<!-- Menú Móvil -->
+<nav id="mobile-menu" class="hidden md:hidden fixed left-0 right-0 mx-4 top-24 bg-[#f7f5eef5] rounded-lg shadow-xl border border-slate-200 z-50 overflow-hidden">
+  <div class="py-2 divide-y divide-slate-200/60">
+    <a href="#hero" class="block px-6 py-3 text-slate-600 hover:bg-slate-50 hover:text-primary transition text-base font-medium" data-i18n="nav.home" onclick="closeMobileMenu()">Inicio</a>
+    <a href="#proceso" class="block px-6 py-3 text-slate-600 hover:bg-slate-50 hover:text-primary transition text-base font-medium" data-i18n="nav.how" onclick="closeMobileMenu()">¿Cómo Funciona?</a>
+    <a href="#cursos" class="block px-6 py-3 text-slate-600 hover:bg-slate-50 hover:text-primary transition text-base font-medium" data-i18n="nav.courses" onclick="closeMobileMenu()">Cursos</a>
+    
+    <a href="#sobre-sykely" class="block px-6 py-3 text-slate-600 hover:bg-slate-50 hover:text-primary transition text-base font-medium" data-i18n="nav.about" onclick="closeMobileMenu()">Sobre Sykely</a>
+   
+    <a href="#comunidad" class="block px-6 py-3 text-slate-600 hover:bg-slate-50 hover:text-primary transition text-base font-medium" data-i18n="nav.community" onclick="closeMobileMenu()">Contacto</a>
+  </div>
+  <div class="border-t border-slate-200 p-4 bg-[#f7f5eef5]">
+    <a href="#cta" class="bg-gray-800 hover:bg-gray-700 text-white px-6 py-3 rounded-full font-bold   transition-all duration-300 text-base inline-flex items-center justify-center gap-2 w-full" data-i18n="nav.cta" onclick="closeMobileMenu()">
+      <i class="ti ti-arrow-right text-base"></i>
+      <span>Empieza Aquí</span>
+    </a>
+  </div>
+</nav>
+
+<script>
+  // Menú móvil toggle
+  document.addEventListener('DOMContentLoaded', function() {
+    const menuToggle = document.getElementById('menu-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+    
+    if (menuToggle && mobileMenu) {
+      window.closeMobileMenu = function() {
+        mobileMenu.classList.add('hidden');
+      };
+      
+      menuToggle.addEventListener('click', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        mobileMenu.classList.toggle('hidden');
+      });
+      
+      document.addEventListener('click', function(e) {
+        if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
+          if (!mobileMenu.contains(e.target) && !menuToggle.contains(e.target)) {
+            mobileMenu.classList.add('hidden');
+          }
+        }
+      });
+      
+      mobileMenu.addEventListener('click', function(e) {
+        e.stopPropagation();
+      });
+      
+      let scrollTimeout;
+      window.addEventListener('scroll', function() {
+        if (!mobileMenu.classList.contains('hidden')) {
+          clearTimeout(scrollTimeout);
+          scrollTimeout = setTimeout(() => {
+            mobileMenu.classList.add('hidden');
+          }, 200);
+        }
+      });
+      
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && !mobileMenu.classList.contains('hidden')) {
+          mobileMenu.classList.add('hidden');
+        }
+      });
+    }
+  });
+</script>
+
+<script>
+    // Sistema de traducción ES/EN - NUEVOS TEXTOS COMPLETOS
+    const translations = {
+      es: {
+        'header.tagline': 'Crece donde quiera que estés.',
+        'nav.home': 'Inicio',
+        'nav.how': '¿Cómo funciona',
+        'nav.courses': 'Cursos',
+        'nav.community': 'Contacto',
+        'nav.about': 'Sobre Sykely',
+        'nav.faq': 'FAQ',
+        'nav.cta': 'Empieza Aquí',
+        'nav.language': 'EN',
+        // Hero
+        'hero.preheadline': 'Psicología preventiva · Estructura · Método',
+        'hero.subheadline': 'Tu punto de partida hacia una adultez con propósito.',
+        'hero.title1': 'La Adultez',
+        'hero.title2': 'No se improvisa',
+        'hero.title3': 'Se Construye',
+        'hero.description': 'Un espacio diseñado para jóvenes que están construyendo su autonomía, definiendo su identidad y aprendiendo a tomar decisiones con mayor claridad y conexión auténtica.',
+        'hero.cta1': 'Empieza a construir',
+        'hero.cta2': 'Da el primer paso',
+        'hero.micro1': 'Sin juicios. Sin etiquetas. A tu ritmo.',
+        'hero.micro2': 'Actividades estructuradas y comunidad diseñada para acompañar tu transición.',
+        // Eliminada la línea de "15+ años"
+        // Problema
+        'problema.preheadline': 'Cuando la realidad que vivimos cambia',
+        'problema.title': 'Verse “bien”, no significa estar bien',
+        'problema.card1.title': 'Dirección incierta',
+        'problema.card1.desc': 'Tener que tomar decisiones importantes sobre tus estudios, trabajo, relaciones o futuro sin saber por dónde empezar, genera dudas constantes y miedo a equivocarte.',
+        'problema.card2.title': 'Presión externa',
+        'problema.card2.desc': 'Las expectativas de otros influyen en tus elecciones, haciendo que cuestiones lo que realmente quieres y haciendo difícil que confíes en tu propio criterio.',
+        'problema.card3.title': 'Emoción desbordada',
+        'problema.card3.desc': 'Las emociones pueden sentirse intensas e inesperadas, afectando tu enfoque, tus relaciones y tu capacidad para avanzar con estabilidad.',
+        'problema.puente': 'No estás fallando, no estás perdido. Estás atravesando una etapa que nadie te enseñó a transitar. La adultez se desarrolla con intención, claridad y apoyo. Y ese proceso puede comenzar hoy.',
+        // Método renovado
+        'metodo.preheadline': 'Cómo lo hacemos',
+        'metodo.title': 'Un proceso claro para una etapa exitosa.',
+        'metodo.subtitle': 'Sin etiquetas ni estigmas. Proceso estructurado y formativo diseñado para acompañar la transición hacia la adultez con claridad y autonomía. No se trata de hacerlo todo perfecto, se trata de avanzar con dirección.',
+        'metodo.intro': 'Sykely está diseñado para jóvenes en transición, con enfoque progresivo y acompañamiento profesional. Cada experiencia integra cuatro elementos esenciales para tu desarrollo: Autoconocimiento, Toma de decisiones, Regulación y dirección, Vínculos saludables.',
+        // Áreas (nuevas tarjetas)
+        'metodo.area1.titulo': 'Gestión de la Ansiedad y el Estrés',
+        'metodo.area1.desc': 'Aprende a identificar y manejar la ansiedad en situaciones de cambio y presión.',
+        'metodo.area2.titulo': 'Inteligencia Emocional y Regulación',
+        'metodo.area2.desc': 'Desarrolla la capacidad de reconocer, comprender y gestionar tus emociones.',
+        'metodo.area3.titulo': 'Autoestima, Identidad y Crecimiento',
+        'metodo.area3.desc': 'Fortalece tu autoestima y construye una identidad sólida para afrontar los desafíos.',
+        'metodo.area4.titulo': 'Relaciones Saludables y Comunicación',
+        'metodo.area4.desc': 'Aprende a establecer vínculos auténticos y comunicarte de manera efectiva.',
+        'metodo.area5.titulo': 'Propósito de Vida y Toma de Decisiones',
+        'metodo.area5.desc': 'Descubre tu propósito y toma decisiones alineadas con tus valores y metas.',
+        'metodo.area6.titulo': 'Bienestar Mental y Resiliencia',
+        'metodo.area6.desc': 'Cultiva hábitos que sostengan tu bienestar y fortalezcan tu resiliencia.',
+        // Cursos
+        'cursos.preheadline': 'Tus próximos pasos.',
+        'cursos.headline': 'Experiencias Sykely.',
+        // Subtítulo eliminado
+        'cursos.featured.titulo': 'Feely B – Ansiedad 0',
+        'cursos.featured.etiqueta': 'Primera Actividad',
+        'cursos.featured.tipo': 'Experiencia formativa en vivo.',
+        'cursos.featured.frase': '“Tú vas a la universidad/college con más serenidad y seguridad. La ansiedad no decide por ti”',
+        'cursos.featured.desc': 'Un espacio guiado en tiempo real para jóvenes que van a la universidad y desean desarrollar herramientas prácticas de regulación emocional, claridad en la toma de decisiones y fortalecimiento de su autonomía, para responder con mayor serenidad ante la presión académica y los cambios propios de esta etapa.',
+        'cursos.featured.lema': 'Vivir la universidad como un éxito real: con claridad, seguridad y libertad.',
+        'cursos.featured.aprender': 'En 90 minutos aprenderás a… Comprender cómo funciona la ansiedad en momentos de cambio. Aplicar estrategias prácticas para responder con mayor serenidad. Diseñar tu propio Kit Cero Ansiedad para el día a día universitario.',
+        'cursos.featured.cta': 'Inscribirme',
+        'cursos.grid1.titulo': 'Fundamentos Emocionales',
+        'cursos.grid1.desc': 'Aprende las bases de la regulación emocional y el autoconocimiento. Ideal para quienes empiezan su proceso.',
+        'cursos.grid2.titulo': 'Toma de Decisiones',
+        'cursos.grid2.desc': 'Desarrolla un método claro para tomar decisiones importantes sin ansiedad ni culpa.',
+        'cursos.grid3.titulo': 'Construcción Profesional',
+        'cursos.grid3.desc': 'Diseña tu camino profesional con herramientas prácticas y acompañamiento especializado.',
+        'cursos.grid4.titulo': 'Bienestar Integral',
+        'cursos.grid4.desc': 'Integra hábitos y rutinas que sostengan tu bienestar emocional a largo plazo.',
+        'cursos.verTodos': 'Ver todos los cursos',
+        'cursos.inscribirse': 'Inscribirme',
+        // Testimonios
+        'testimonios.preheadline': 'Resultados reales',
+        'testimonios.subtexto': 'Historias reales',
+        'testimonios.headline': 'Jóvenes que construyeron su adultez',
+        'testimonios.subheadline': 'Lo que otros jóvenes han vivido',
+        'testimonios.desc': 'Testimonios de quienes ya han transitado experiencias Sykely y han desarrollado herramientas reales para avanzar con claridad, autonomía y seguridad.',
+        'testimonios.1.nombre': 'Fernando, 18 años',
+        'testimonios.1.texto': '“No sabía que lo que sentía era tan normal. Antes de empezar la universidad estaba súper ansioso, pero por fuera parecía que todo estaba bien. En el taller entendí mejor lo que me pasaba y aprendí cosas concretas que ahora sí uso cuando me siento abrumado. Me dio mucha tranquilidad empezar así.”',
+        'testimonios.2.nombre': 'Mateo, 20 años',
+        'testimonios.2.texto': '“Me ayudó a ordenar mi cabeza. Yo siempre he sido responsable, pero tenía mil dudas sobre si estaba tomando las decisiones correctas. El espacio me ayudó a poner en palabras lo que estaba viviendo y a no dejar que la presión decidiera por mí.”',
+        'testimonios.3.nombre': 'Valentina, 19 años',
+        'testimonios.3.texto': '“Fue más práctico de lo que esperaba. Me gustó que no fueran solo ideas motivacionales. Pudimos hablar de situaciones reales y aplicar herramientas concretas. Ahora, cuando siento ansiedad antes de una presentación o examen, sé cómo manejarla mejor.”',
+        'testimonios.cta': '¿Listo para tu propia experiencia? Inscríbete ahora',
+        // Diferenciación (se mantiene igual)
+        'diferenciacion.headline': 'El valor de crecer con Sykely',
+        'diferenciacion.subheadline': 'En Sykely encuentras',
+        'diferenciacion.intro1': 'Un enfoque estructurado para una etapa decisiva. Sykely no ofrece soluciones rápidas ni discursos motivacionales. Ofrece un proceso formativo diseñado para acompañar la transición hacia la adultez con claridad, autonomía y dirección.',
+        'diferenciacion.intro2': 'Enfoque evolutivo, no reactivo. Desde una perspectiva preventiva y de desarrollo, entendemos que la adultez no es un problema que resolver, sino una etapa que requiere orientación y herramientas adecuadas.',
+        'diferenciacion.pilar1.titulo': 'Metodología clara y progresiva',
+        'diferenciacion.pilar1.desc': 'Cada experiencia forma parte de un modelo estructurado que integra reflexión guiada, aplicación práctica, acompañamiento y comunidad. Es un proceso con coherencia interna.',
+        'diferenciacion.pilar2.titulo': 'Experiencia profesional respaldada',
+        'diferenciacion.pilar2.desc': 'El programa está diseñado por una profesional con más de 15 años de experiencia acompañando procesos de desarrollo y transición hacia la adultez.',
+        'diferenciacion.pilar3.titulo': 'Comunidad con propósito formativo',
+        'diferenciacion.pilar3.desc': 'La interacción no es desorganizada. Está guiada para fomentar reflexión, intercambio respetuoso y crecimiento conjunto.',
+        // Fundadora renovada (Sobre Sykely)
+        'fundadora.preheadline': 'Sobre Sykely',
+        'fundadora.nombre': 'Darling Coiza',
+        'fundadora.especialidad': 'Especialista en Psicología Clínica',
+        'fundadora.mision.titulo': 'Misión',
+        'fundadora.mision.desc': 'Espacio seguro y profesional para jóvenes, en el que adquieren y fortalecen destrezas para construir bases firmes hacia una adultez plena y equilibrada.',
+        'fundadora.vision.titulo': 'Visión',
+        'fundadora.vision.desc': 'Ser un referente de confianza en salud mental, liderando la prevención y promoviendo una adultez positiva, saludable y resiliente.',
+        'fundadora.valores.titulo': 'Valores',
+        'fundadora.valores.desc': 'Empatía, Prevención, Confianza, Integridad, Claridad, Autenticidad',
+        // FAQ eliminada
+        // CTA Final
+        'cta.headline': 'La adultez no se improvisa. Se construye.',
+        'cta.desc': 'Estás en una etapa que exige decisiones, claridad y autonomía. No tienes que afrontarla solo ni improvisarla. Sykely te ofrece un espacio estructurado para avanzar con mayor seguridad, herramientas prácticas y acompañamiento profesional. El momento de empezar es ahora.',
+        'cta.boton1': 'Inscribirme',
+        'cta.boton2': 'Únete a nuestra comunidad',
+        'cta.micro1': 'Experiencias formativas en vivo',
+        'cta.micro2': 'Cupos limitados',
+        'cta.micro3': 'Acceso online',
+        'cta.nota': 'Respetamos tu privacidad. Tus datos están protegidos con normas internacionales de confidencialidad.',
+        'cta.newsletter': 'Únete al newsletter',
+        'cta.dudas': '¿Tienes dudas? Contáctanos',
+        // Contacto
+        'contacto.preheadline': 'Contacto',
+        'contacto.headline': '¿Prefieres conversar primero?',
+        'contacto.desc': 'Si necesitas orientación adicional antes de iniciar una experiencia, puedes comunicarte directamente con nosotros. Te responderemos con confidencialidad y claridad.',
+        'contacto.telefono.titulo': 'Teléfono',
+        'contacto.telefono.desc': 'Atención directa en horario laboral.',
+        'contacto.whatsapp.titulo': 'WhatsApp',
+        'contacto.whatsapp.desc': 'Para consultas rápidas o información puntual.',
+        'contacto.email.titulo': 'Correo electrónico',
+        'contacto.email.desc': 'Para consultas más detalladas o información institucional.',
+        'contacto.info.titulo': 'Información adicional',
+        'contacto.info.desc': 'Todas las comunicaciones se manejan bajo principios de confidencialidad y respeto. Sykely es un espacio formativo y preventivo diseñado para acompañar procesos de transición hacia la adultez.',
+        // Horario eliminado
+        // Footer
+        'footer.copyright': '© 2026 Sykely. Psicología preventiva estructurada para la transición a la adultez. Psicóloga colegiada — Confidencialidad garantizada — Especialista en desarrollo adolescente',
+        'footer.politicas': 'Políticas de Privacidad',
+        'footer.terminos': 'Términos y condiciones de uso',
+        'privacy.title': 'Política de Privacidad',
+        'privacy.intro': 'En <strong>Sykely</strong>, respetamos y protegemos tu privacidad. Esta Política de Privacidad explica cómo recopilamos, utilizamos y protegemos la información personal que nos proporcionas a través de nuestro sitio web, en cumplimiento con las leyes de protección de datos aplicables, incluyendo el Reglamento General de Protección de Datos (RGPD), la Ley de Privacidad del Consumidor de California (CCPA) y otras normativas internacionales.',
+        'privacy.responsable.title': '1. Responsable de la gestión de datos',
+        'privacy.responsable.item1': '<strong>Nombre comercial:</strong> Sykely',
+        'privacy.responsable.item2': '<strong>Correo electrónico:</strong> <a href="mailto:info@sykely.com" class="text-primary hover:underline">info@sykely.com</a>',
+        'privacy.responsable.item3': '<strong>Ubicación:</strong> Florida, Estados Unidos',
+        'privacy.informacion.title': '2. Información que recopilamos',
+        'privacy.informacion.p1': 'Podemos recopilar la siguiente información:',
+        'privacy.informacion.item1': '<strong>Datos personales proporcionados voluntariamente:</strong> nombre, correo electrónico, país de residencia, y otros datos ingresados en formularios de contacto, suscripción o registro.',
+        'privacy.informacion.item2': '<strong>Datos técnicos recopilados automáticamente:</strong> dirección IP, navegador, dispositivo, páginas visitadas, duración de la sesión, cookies y otras métricas analíticas no identificables.',
+        'privacy.uso.title': '3. Finalidad del uso de los datos',
+        'privacy.uso.p1': 'La información que recopilamos es gestionada para los siguientes fines legítimos:',
+        'privacy.uso.item1': 'Responder a tus consultas o solicitudes de información',
+        'privacy.uso.item2': 'Enviar boletines informativos y recursos educativos (previo consentimiento)',
+        'privacy.uso.item3': 'Mejorar la experiencia del usuario y la funcionalidad del sitio',
+        'privacy.uso.item4': 'Analizar estadísticas de uso mediante herramientas como Google Analytics',
+        'privacy.uso.item5': 'Cumplir con obligaciones legales o regulatorias',
+        'privacy.uso.note': '<strong>Importante:</strong> La información recopilada no se utiliza para fines clínicos ni para proporcionar diagnósticos o tratamientos psicológicos.',
+        'privacy.baseLegal.title': '4. Base legal para el procesamiento',
+        'privacy.baseLegal.p1': 'El procesamiento de tus datos personales se fundamenta en:',
+        'privacy.baseLegal.item1': 'Tu consentimiento explícito, otorgado al enviar formularios o aceptar cookies',
+        'privacy.baseLegal.item2': 'Nuestro interés legítimo en mejorar nuestros contenidos y comunicaciones',
+        'privacy.baseLegal.item3': 'La necesidad de cumplir con obligaciones legales',
+        'privacy.derechos.title': '5. Derechos del usuario',
+        'privacy.derechos.p1': 'Tienes derecho a:',
+        'privacy.derechos.item1': 'Acceder, rectificar o eliminar tus datos personales',
+        'privacy.derechos.item2': 'Limitar u oponerte al uso de tu información',
+        'privacy.derechos.item3': 'Retirar tu consentimiento en cualquier momento',
+        'privacy.derechos.item4': 'Presentar una reclamación ante la autoridad de protección de datos correspondiente',
+        'privacy.derechos.p2': 'Para ejercer cualquiera de estos derechos, puedes escribirnos a: <a href="mailto:info@sykely.com" class="text-primary hover:underline">info@sykely.com</a>',
+        'privacy.divulgacion.title': '6. Divulgación de datos',
+        'privacy.divulgacion.p1': 'No vendemos ni cedemos tus datos personales. Podemos compartirlos únicamente con proveedores externos que ofrecen servicios bajo estrictas cláusulas de confidencialidad y cumplimiento legal:',
+        'privacy.divulgacion.item1': '<strong>MailerLite</strong>, para la gestión de correos y comunicaciones',
+        'privacy.divulgacion.item2': '<strong>Google Analytics</strong>, para análisis estadísticos de navegación',
+        'privacy.cookies.title': '7. Uso de cookies',
+        'privacy.cookies.p1': 'Este sitio utiliza cookies y tecnologías similares con el fin de:',
+        'privacy.cookies.item1': 'Mejorar la funcionalidad del sitio',
+        'privacy.cookies.item2': 'Obtener información estadística de uso',
+        'privacy.cookies.item3': 'Recordar preferencias del usuario',
+        'privacy.cookies.p2': 'Al ingresar al sitio, se te solicitará tu consentimiento mediante un banner. Puedes modificar tus preferencias de cookies desde la configuración de tu navegador en cualquier momento.',
+        'privacy.seguridad.title': '8. Seguridad de la información',
+        'privacy.seguridad.p1': 'Aplicamos medidas técnicas y organizativas razonables para salvaguardar tus datos personales frente a accesos no autorizados, pérdidas o alteraciones.',
+        'privacy.transferencias.title': '9. Transferencias internacionales',
+        'privacy.transferencias.p1': 'Tu información puede ser procesada y almacenada en servidores ubicados fuera de tu país, incluyendo Estados Unidos. Nos aseguramos de que estas transferencias cumplan con garantías adecuadas de protección.',
+        'privacy.cambios.title': '10. Cambios en esta política',
+        'privacy.cambios.p1': 'Nos reservamos el derecho de actualizar esta Política de Privacidad en cualquier momento. Las modificaciones serán publicadas en esta misma página. Te recomendamos revisarla periódicamente.',
+        'privacy.actualizacion': 'Última actualización de esta política: 12 de noviembre de 2025',
+        // Redes sociales en contacto
+        'contacto.redes.titulo': 'Síguenos en redes',
+        'contacto.redes.instagram': 'Instagram',
+        'contacto.redes.facebook': 'Facebook',
+        'contacto.redes.tiktok': 'TikTok',
+        'contacto.redes.youtube': 'YouTube',
+        'contacto.redes.linkedin': 'LinkedIn',
+        'contacto.web': 'Web'
+      },
+      en: {
+        'header.tagline': 'Grow wherever you are.',
+        'nav.home': 'Home',
+        'nav.how': 'How it Works',
+        'nav.courses': 'Courses',
+        'nav.community': 'Contact',
+        'nav.about': 'About Sykely',
+        'nav.faq': 'FAQ',
+        'nav.cta': 'Start Here',
+        'nav.language': 'ES',
+        'hero.preheadline': 'Preventive psychology · Structure · Method',
+        'hero.subheadline': 'Your starting point toward an adulthood with purpose.',
+        'hero.title1': 'Adulthood',
+        'hero.title2': 'Is not improvised',
+        'hero.title3': 'It is Built',
+        'hero.description': 'A space designed for young people who are building their autonomy, defining their identity, and learning to make decisions with greater clarity and authentic connection.',
+        'hero.cta1': 'Start building',
+        'hero.cta2': 'Take the first step',
+        'hero.micro1': 'No judgment. No labels. At your pace.',
+        'hero.micro2': 'Structured activities and community designed to accompany your transition.',
+        // Eliminada línea de experiencia
+        'problema.preheadline': 'When the reality we live in changes',
+        'problema.title': 'Looking “good” does not mean being well',
+        'problema.card1.title': 'Uncertain direction',
+        'problema.card1.desc': 'Having to make important decisions about your studies, work, relationships or future without knowing where to start generates constant doubts and fear of making mistakes.',
+        'problema.card2.title': 'External pressure',
+        'problema.card2.desc': 'Others’ expectations influence your choices, making you question what you really want and making it difficult to trust your own judgment.',
+        'problema.card3.title': 'Overwhelming emotion',
+        'problema.card3.desc': 'Emotions can feel intense and unexpected, affecting your focus, your relationships, and your ability to move forward with stability.',
+        'problema.puente': 'You are not failing, you are not lost. You are going through a stage that no one taught you to navigate. Adulthood is developed with intention, clarity, and support. And that process can begin today.',
+        'metodo.preheadline': 'How do we do it?',
+        'metodo.title': 'A clear process for a successful stage.',
+        'metodo.subtitle': 'No labels or stigmas. Structured and formative process designed to accompany the transition to adulthood with clarity and autonomy. It is not about doing everything perfectly, it is about moving forward with direction.',
+        'metodo.intro': 'Sykely is designed for young people in transition, with a progressive approach and professional support. Each experience integrates four essential elements for your development: Self-knowledge, Decision making, Regulation and direction, Healthy bonds.',
+        'metodo.area1.titulo': 'Anxiety and Stress Management',
+        'metodo.area1.desc': 'Learn to identify and manage anxiety in times of change and pressure.',
+        'metodo.area2.titulo': 'Emotional Intelligence and Regulation',
+        'metodo.area2.desc': 'Develop the ability to recognize, understand and manage your emotions.',
+        'metodo.area3.titulo': 'Self-esteem, Identity and Growth',
+        'metodo.area3.desc': 'Strengthen your self-esteem and build a solid identity to face challenges.',
+        'metodo.area4.titulo': 'Healthy Relationships and Communication',
+        'metodo.area4.desc': 'Learn to establish authentic bonds and communicate effectively.',
+        'metodo.area5.titulo': 'Life Purpose and Decision Making',
+        'metodo.area5.desc': 'Discover your purpose and make decisions aligned with your values and goals.',
+        'metodo.area6.titulo': 'Mental Wellness and Resilience',
+        'metodo.area6.desc': 'Cultivate habits that sustain your well-being and strengthen your resilience.',
+        'cursos.preheadline': 'Your next steps.',
+        'cursos.headline': 'Sykely Experiences.',
+        // Subtítulo eliminado
+        'cursos.featured.titulo': 'Feely B – Anxiety 0',
+        'cursos.featured.etiqueta': 'First Activity',
+        'cursos.featured.tipo': 'Live formative experience.',
+        'cursos.featured.frase': '“You go to university/college with more serenity and confidence. Anxiety does not decide for you”',
+        'cursos.featured.desc': 'A real-time guided space for young people going to university who wish to develop practical tools for emotional regulation, clarity in decision-making and strengthening their autonomy, to respond with greater serenity to academic pressure and the changes typical of this stage.',
+        'cursos.featured.lema': 'Live university as a real success: with clarity, confidence and freedom.',
+        'cursos.featured.aprender': 'In 90 minutes you will learn to… Understand how anxiety works in times of change. Apply practical strategies to respond with greater serenity. Design your own Zero Anxiety Kit for everyday university life.',
+        'cursos.featured.cta': 'Sign me up',
+        'cursos.grid1.titulo': 'Emotional Fundamentals',
+        'cursos.grid1.desc': 'Learn the basics of emotional regulation and self-knowledge. Ideal for those starting their process.',
+        'cursos.grid2.titulo': 'Decision Making',
+        'cursos.grid2.desc': 'Develop a clear method to make important decisions without anxiety or guilt.',
+        'cursos.grid3.titulo': 'Professional Building',
+        'cursos.grid3.desc': 'Design your professional path with practical tools and specialized support.',
+        'cursos.grid4.titulo': 'Integral Wellness',
+        'cursos.grid4.desc': 'Integrate habits and routines that sustain your long-term emotional well-being.',
+        'cursos.verTodos': 'View all courses',
+        'cursos.inscribirse': 'Sign me up',
+        'testimonios.preheadline': 'Real results',
+        'testimonios.subtexto': 'Real stories',
+        'testimonios.headline': 'Young people who built their adulthood',
+        'testimonios.subheadline': 'What other young people have experienced',
+        'testimonios.desc': 'Testimonials from those who have already gone through Sykely experiences and have developed real tools to move forward with clarity, autonomy and confidence.',
+        'testimonios.1.nombre': 'Fernando, 18 years',
+        'testimonios.1.texto': '“I didn’t know that what I felt was so normal. Before starting university I was super anxious, but on the outside it seemed like everything was fine. In the workshop I understood better what was happening to me and learned concrete things that I now use when I feel overwhelmed. It gave me a lot of peace to start like that.”',
+        'testimonios.2.nombre': 'Mateo, 20 years',
+        'testimonios.2.texto': '“It helped me organize my head. I have always been responsible, but I had a thousand doubts about whether I was making the right decisions. The space helped me put into words what I was experiencing and not let pressure decide for me.”',
+        'testimonios.3.nombre': 'Valentina, 19 years',
+        'testimonios.3.texto': '“It was more practical than I expected. I liked that it wasn’t just motivational ideas. We were able to talk about real situations and apply concrete tools. Now, when I feel anxiety before a presentation or exam, I know how to handle it better.”',
+        'testimonios.cta': 'Ready for your own experience? Sign up now',
+        'diferenciacion.headline': 'The value of growing with Sykely',
+        'diferenciacion.subheadline': 'At Sykely you find',
+        'diferenciacion.intro1': 'A structured approach for a decisive stage. Sykely does not offer quick fixes or motivational speeches. It offers a formative process designed to accompany the transition to adulthood with clarity, autonomy and direction.',
+        'diferenciacion.intro2': 'Evolutionary, not reactive approach. From a preventive and developmental perspective, we understand that adulthood is not a problem to be solved, but a stage that requires guidance and appropriate tools.',
+        'diferenciacion.pilar1.titulo': 'Clear and progressive methodology',
+        'diferenciacion.pilar1.desc': 'Each experience is part of a structured model that integrates guided reflection, practical application, support and community. It is a process with internal coherence.',
+        'diferenciacion.pilar2.titulo': 'Supported professional experience',
+        'diferenciacion.pilar2.desc': 'The program is designed by a professional with more than 15 years of experience accompanying development and transition processes to adulthood.',
+        'diferenciacion.pilar3.titulo': 'Community with formative purpose',
+        'diferenciacion.pilar3.desc': 'Interaction is not disorganized. It is guided to encourage reflection, respectful exchange and joint growth.',
+        'fundadora.preheadline': 'About Sykely',
+        'fundadora.nombre': 'Darling Coiza',
+        'fundadora.especialidad': 'Clinical Psychology Specialist',
+        'fundadora.mision.titulo': 'Mission',
+        'fundadora.mision.desc': 'A safe and professional space for young people, where they acquire and strengthen skills to build firm foundations towards a full and balanced adulthood.',
+        'fundadora.vision.titulo': 'Vision',
+        'fundadora.vision.desc': 'To be a trusted reference in mental health, leading prevention and promoting a positive, healthy and resilient adulthood.',
+        'fundadora.valores.titulo': 'Values',
+        'fundadora.valores.desc': 'Empathy, Prevention, Trust, Integrity, Clarity, Authenticity',
+        // FAQ eliminada
+        'cta.headline': 'Adulthood is not improvised. It is built.',
+        'cta.desc': 'You are at a stage that demands decisions, clarity and autonomy. You don’t have to face it alone or improvise it. Sykely offers you a structured space to move forward with greater security, practical tools and professional support. The time to start is now.',
+        'cta.boton1': 'Sign me up',
+        'cta.boton2': 'Join our community',
+        'cta.micro1': 'Live formative experiences',
+        'cta.micro2': 'Limited spots',
+        'cta.micro3': 'Online access',
+        'cta.nota': 'We respect your privacy. Your data is protected with international confidentiality standards.',
+        'cta.newsletter': 'Join the newsletter',
+        'cta.dudas': 'Questions? Contact us',
+        'contacto.preheadline': 'Contact',
+        'contacto.headline': 'Would you prefer to speak first?',
+        'contacto.desc': 'If you need additional guidance before starting an experience, you can contact us directly. We will respond with confidentiality and clarity.',
+        'contacto.telefono.titulo': 'Phone',
+        'contacto.telefono.desc': 'Direct attention during business hours.',
+        'contacto.whatsapp.titulo': 'WhatsApp',
+        'contacto.whatsapp.desc': 'For quick questions or specific information.',
+        'contacto.email.titulo': 'Email',
+        'contacto.email.desc': 'For detailed or institutional inquiries.',
+        'contacto.info.titulo': 'Additional Information',
+        'contacto.info.desc': 'All communications are handled under principles of confidentiality and respect. Sykely is a formative and preventive space designed to support transitions into adulthood.',
+        // Horario eliminado
+        'footer.copyright': '© 2026 Sykely. Structured preventive psychology for the transition to adulthood. Licensed psychologist — Guaranteed confidentiality — Specialist in adolescent development',
+        'footer.politicas': 'Privacy Policy',
+        'footer.terminos': 'Terms and Conditions',
+        'privacy.title': 'Privacy Policy',
+        'privacy.intro': 'At <strong>Sykely</strong>, we respect and protect your privacy. This Privacy Policy explains how we collect, use and safeguard the personal information you provide through our website, in compliance with applicable data protection laws including the General Data Protection Regulation (GDPR), the California Consumer Privacy Act (CCPA) and other international regulations.',
+        'privacy.responsable.title': '1. Data controller',
+        'privacy.responsable.item1': '<strong>Business name:</strong> Sykely',
+        'privacy.responsable.item2': '<strong>Email:</strong> <a href="mailto:info@sykely.com" class="text-primary hover:underline">info@sykely.com</a>',
+        'privacy.responsable.item3': '<strong>Location:</strong> Florida, United States',
+        'privacy.informacion.title': '2. Information we collect',
+        'privacy.informacion.p1': 'We may collect the following information:',
+        'privacy.informacion.item1': '<strong>Personal information provided voluntarily:</strong> name, email address, country of residence, and other data submitted through contact, subscription or registration forms.',
+        'privacy.informacion.item2': '<strong>Technical information collected automatically:</strong> IP address, browser, device, pages visited, session duration, cookies and other non-identifiable analytics metrics.',
+        'privacy.uso.title': '3. Purpose of data use',
+        'privacy.uso.p1': 'The information we collect is managed for the following legitimate purposes:',
+        'privacy.uso.item1': 'Responding to your inquiries or information requests',
+        'privacy.uso.item2': 'Sending newsletters and educational resources (with prior consent)',
+        'privacy.uso.item3': 'Improving the user experience and website functionality',
+        'privacy.uso.item4': 'Analyzing usage statistics through tools such as Google Analytics',
+        'privacy.uso.item5': 'Complying with legal or regulatory obligations',
+        'privacy.uso.note': '<strong>Important:</strong> The information collected is not used for clinical purposes nor to provide psychological diagnoses or treatments.',
+        'privacy.baseLegal.title': '4. Legal basis for processing',
+        'privacy.baseLegal.p1': 'The processing of your personal data is based on:',
+        'privacy.baseLegal.item1': 'Your explicit consent, granted when submitting forms or accepting cookies',
+        'privacy.baseLegal.item2': 'Our legitimate interest in improving our content and communications',
+        'privacy.baseLegal.item3': 'The need to comply with legal obligations',
+        'privacy.derechos.title': '5. User rights',
+        'privacy.derechos.p1': 'You have the right to:',
+        'privacy.derechos.item1': 'Access, rectify or delete your personal data',
+        'privacy.derechos.item2': 'Restrict or object to the use of your information',
+        'privacy.derechos.item3': 'Withdraw your consent at any time',
+        'privacy.derechos.item4': 'File a complaint with the relevant data protection authority',
+        'privacy.derechos.p2': 'To exercise any of these rights, you can write to us at: <a href="mailto:info@sykely.com" class="text-primary hover:underline">info@sykely.com</a>',
+        'privacy.divulgacion.title': '6. Data disclosure',
+        'privacy.divulgacion.p1': 'We do not sell or transfer your personal data. We may share it only with external providers that offer services under strict confidentiality and legal compliance obligations:',
+        'privacy.divulgacion.item1': '<strong>MailerLite</strong>, for email and communication management',
+        'privacy.divulgacion.item2': '<strong>Google Analytics</strong>, for navigation statistics analysis',
+        'privacy.cookies.title': '7. Use of cookies',
+        'privacy.cookies.p1': 'This site uses cookies and similar technologies in order to:',
+        'privacy.cookies.item1': 'Improve site functionality',
+        'privacy.cookies.item2': 'Obtain statistical usage information',
+        'privacy.cookies.item3': 'Remember user preferences',
+        'privacy.cookies.p2': 'By entering the site, you will be asked for your consent through a banner. You can change your cookie preferences from your browser settings at any time.',
+        'privacy.seguridad.title': '8. Information security',
+        'privacy.seguridad.p1': 'We apply reasonable technical and organizational measures to safeguard your personal data against unauthorized access, loss or alteration.',
+        'privacy.transferencias.title': '9. International transfers',
+        'privacy.transferencias.p1': 'Your information may be processed and stored on servers located outside your country, including the United States. We ensure that such transfers comply with adequate protection safeguards.',
+        'privacy.cambios.title': '10. Changes to this policy',
+        'privacy.cambios.p1': 'We reserve the right to update this Privacy Policy at any time. Changes will be posted on this same page. We recommend reviewing it periodically.',
+        'privacy.actualizacion': 'Last updated: November 12, 2025',
+        'contacto.redes.titulo': 'Follow us on social media',
+        'contacto.redes.instagram': 'Instagram',
+        'contacto.redes.facebook': 'Facebook',
+        'contacto.redes.tiktok': 'TikTok',
+        'contacto.redes.youtube': 'YouTube',
+        'contacto.redes.linkedin': 'LinkedIn',
+        'contacto.web': 'Website'
+      }
+    };
+
+    function setLanguage(lang) {
+      document.documentElement.lang = lang;
+      
+      const langToggle = document.getElementById('lang-toggle');
+      if (langToggle) {
+        langToggle.textContent = lang === 'es' ? 'EN' : 'ES';
+      }
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (translations[lang] && translations[lang][key]) {
+          el.innerHTML = translations[lang][key];
+        }
+      });
+    }
+
+    let currentLanguage = 'es';
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const langToggle = document.getElementById('lang-toggle');
+
+      if (langToggle) {
+        langToggle.addEventListener('click', () => {
+          currentLanguage = currentLanguage === 'es' ? 'en' : 'es';
+          setLanguage(currentLanguage);
+        });
+      }
+
+      setLanguage(currentLanguage);
+    });
+  </script>
+
+
+
+
+
+
+
+
+
+
+
+
+  
+      
+   
+
+
+  <!-- ============================================================
+       SECCIÓN: POLÍTICA DE PRIVACIDAD
+       ============================================================ -->
+  <section id="politica" class="max-w-screen-2xl  mx-auto px-4 py-16">
+    <div class=" rounded-3xl border border-slate-200 p-8 md:p-12 shadow-sm">
+      <h2 class="font-display text-3xl sm:text-4xl font-medium text-slate-900 mb-6" data-i18n="privacy.title">Política de Privacidad</h2>
+    
+
+      <div class="prose prose-slate space-y-6 text-slate-700">
+        <p data-i18n="privacy.intro"></p>
+
+        <h3 class="text-xl font-semibold text-slate-900 mt-6" data-i18n="privacy.responsable.title">1. Responsable de la gestión de datos</h3>
+        <ul class="list-disc pl-6 space-y-1">
+          <li data-i18n="privacy.responsable.item1"></li>
+          <li data-i18n="privacy.responsable.item2"></li>
+          <li data-i18n="privacy.responsable.item3"></li>
+        </ul>
+
+        <h3 class="text-xl font-semibold text-slate-900 mt-6" data-i18n="privacy.informacion.title">2. Información que recopilamos</h3>
+        <p data-i18n="privacy.informacion.p1"></p>
+        <ul class="list-disc pl-6 space-y-1">
+          <li data-i18n="privacy.informacion.item1"></li>
+          <li data-i18n="privacy.informacion.item2"></li>
+        </ul>
+
+        <h3 class="text-xl font-semibold text-slate-900 mt-6" data-i18n="privacy.uso.title">3. Finalidad del uso de los datos</h3>
+        <p data-i18n="privacy.uso.p1"></p>
+        <ul class="list-disc pl-6 space-y-1">
+          <li data-i18n="privacy.uso.item1"></li>
+          <li data-i18n="privacy.uso.item2"></li>
+          <li data-i18n="privacy.uso.item3"></li>
+          <li data-i18n="privacy.uso.item4"></li>
+          <li data-i18n="privacy.uso.item5"></li>
+        </ul>
+        <p class="text-sm bg-amber-50 border-l-4 border-amber-400 p-4 rounded-md" data-i18n="privacy.uso.note"></p>
+
+        <h3 class="text-xl font-semibold text-slate-900 mt-6" data-i18n="privacy.baseLegal.title">4. Base legal para el procesamiento</h3>
+        <p data-i18n="privacy.baseLegal.p1"></p>
+        <ul class="list-disc pl-6 space-y-1">
+          <li data-i18n="privacy.baseLegal.item1"></li>
+          <li data-i18n="privacy.baseLegal.item2"></li>
+          <li data-i18n="privacy.baseLegal.item3"></li>
+        </ul>
+
+        <h3 class="text-xl font-semibold text-slate-900 mt-6" data-i18n="privacy.derechos.title">5. Derechos del usuario</h3>
+        <p data-i18n="privacy.derechos.p1"></p>
+        <ul class="list-disc pl-6 space-y-1">
+          <li data-i18n="privacy.derechos.item1"></li>
+          <li data-i18n="privacy.derechos.item2"></li>
+          <li data-i18n="privacy.derechos.item3"></li>
+          <li data-i18n="privacy.derechos.item4"></li>
+        </ul>
+        <p data-i18n="privacy.derechos.p2"></p>
+
+        <h3 class="text-xl font-semibold text-slate-900 mt-6" data-i18n="privacy.divulgacion.title">6. Divulgación de datos</h3>
+        <p data-i18n="privacy.divulgacion.p1"></p>
+        <ul class="list-disc pl-6 space-y-1">
+          <li data-i18n="privacy.divulgacion.item1"></li>
+          <li data-i18n="privacy.divulgacion.item2"></li>
+        </ul>
+
+        <h3 class="text-xl font-semibold text-slate-900 mt-6" data-i18n="privacy.cookies.title">7. Uso de cookies</h3>
+        <p data-i18n="privacy.cookies.p1"></p>
+        <ul class="list-disc pl-6 space-y-1">
+          <li data-i18n="privacy.cookies.item1"></li>
+          <li data-i18n="privacy.cookies.item2"></li>
+          <li data-i18n="privacy.cookies.item3"></li>
+        </ul>
+        <p data-i18n="privacy.cookies.p2"></p>
+
+        <h3 class="text-xl font-semibold text-slate-900 mt-6" data-i18n="privacy.seguridad.title">8. Seguridad de la información</h3>
+        <p data-i18n="privacy.seguridad.p1"></p>
+
+        <h3 class="text-xl font-semibold text-slate-900 mt-6" data-i18n="privacy.transferencias.title">9. Transferencias internacionales</h3>
+        <p data-i18n="privacy.transferencias.p1"></p>
+
+        <h3 class="text-xl font-semibold text-slate-900 mt-6" data-i18n="privacy.cambios.title">10. Cambios en esta política</h3>
+        <p data-i18n="privacy.cambios.p1"></p>
+
+        <p class="text-sm text-slate-500 mt-8" data-i18n="privacy.actualizacion"></p>
+      </div>
+    </div>
+  </section>
+
+
+
+
+  <!-- ============================================================
+       SECCIÓN: CONTACTO PREMIUM (actualizado)
+  ============================================================ -->
+  <!-- ============================================================
+       SECCIÓN: CONTACTO PREMIUM (actualizado)
+  ============================================================ -->
+  <section id="contacto" class="max-w-7xl mx-auto px-4 pt-24 pb-8">
+    <div class="text-center mb-16">
+      <p class="text-2xl font-normal text-primary mb-3" data-i18n="contacto.preheadline">
+        Contacto
+      </p>
+      <h2 class="font-display text-5xl text-slate-900 uppercase leading-tight" data-i18n="contacto.headline">
+        ¿Prefieres conversar primero?
+      </h2>
+      <p class="text-base text-slate-600 max-w-2xl mx-auto mt-6 leading-relaxed" data-i18n="contacto.desc">
+        Si necesitas orientación adicional antes de iniciar una experiencia, 
+        puedes comunicarte directamente con nosotros. 
+      </p>
+    </div>
+
+
+
+<div class="flex flex-wrap justify-center gap-8 md:gap-12 items-stretch">
+  <!-- Teléfono -->
+  <div class="flex-1 min-w-[180px] flex items-center gap-4 p-4 ">
+    <div class="w-12 h-12 rounded-full bg-slate-900/5 flex items-center justify-center flex-shrink-0">
+      <i class="ti ti-phone text-slate-700 text-xl"></i>
+    </div>
+    <div>
+      <h3 class="text-lg font-semibold text-slate-900 mb-0.5" data-i18n="contacto.telefono.titulo">Teléfono</h3>
+    
+      <a href="tel:+17276123940" class="text-primary font-medium hover:underline text-sm">+1 727-612-3940</a>
+    </div>
+  </div>
+
+  <!-- WhatsApp -->
+  <div class="flex-1 min-w-[180px] flex items-center gap-4 p-4 ">
+    <div class="w-12 h-12 rounded-full bg-green-500/10 flex items-center justify-center flex-shrink-0">
+      <i class="ti ti-brand-whatsapp text-green-600 text-xl"></i>
+    </div>
+    <div>
+      <h3 class="text-lg font-semibold text-slate-900 mb-0.5" data-i18n="contacto.whatsapp.titulo">WhatsApp</h3>
+      <a href="https://wa.me/17276123940" target="_blank" class="text-green-600 font-medium hover:underline text-sm">Escribir por WhatsApp</a>
+    </div>
+  </div>
+
+  <!-- Email -->
+  <div class="flex-1 min-w-[180px] flex items-center gap-4 p-4 ">
+    <div class="w-12 h-12 rounded-full bg-accent-orange/20 flex items-center justify-center flex-shrink-0">
+      <i class="ti ti-mail text-accent-orange text-xl"></i>
+    </div>
+    <div>
+      <h3 class="text-lg font-semibold text-slate-900 mb-0.5" data-i18n="contacto.email.titulo">Correo electrónico</h3>
+      <a href="mailto:info@sykely.com" class="text-accent-orange font-medium hover:underline text-sm">Info@sykely.com</a>
+    </div>
+  </div>
+
+  <!-- Redes Sociales -->
+  <div class="flex-1 min-w-[220px] flex items-center gap-4 p-4 ">
+    <div class="w-12 h-12 rounded-full bg-blue-500/10 flex items-center justify-center flex-shrink-0">
+      <i class="ti ti-brand-instagram text-blue-500 text-xl"></i>
+    </div>
+    <div>
+      <h3 class="text-lg font-semibold text-slate-900 mb-0.5" data-i18n="contacto.redes.titulo">Síguenos en redes</h3>
+      <div class="flex flex-wrap gap-3 mt-1">
+        <a href="https://instagram.com/sykely.grow" target="_blank" class="text-slate-600 hover:text-primary transition-colors" title="Instagram" aria-label="Instagram">
+          <i class="ti ti-brand-instagram text-xl"></i>
+        </a>
+        <a href="https://facebook.com/sykely.grow" target="_blank" class="text-slate-600 hover:text-primary transition-colors" title="Facebook" aria-label="Facebook">
+          <i class="ti ti-brand-facebook text-xl"></i>
+        </a>
+        <a href="https://tiktok.com/@sykely.grow" target="_blank" class="text-slate-600 hover:text-primary transition-colors" title="TikTok" aria-label="TikTok">
+          <i class="ti ti-brand-tiktok text-xl"></i>
+        </a>
+        <a href="https://youtube.com/@Sykelygrow" target="_blank" class="text-slate-600 hover:text-primary transition-colors" title="YouTube" aria-label="YouTube">
+          <i class="ti ti-brand-youtube text-xl"></i>
+        </a>
+        <a href="https://linkedin.com/company/sykely" target="_blank" class="text-slate-600 hover:text-primary transition-colors" title="LinkedIn" aria-label="LinkedIn">
+          <i class="ti ti-brand-linkedin text-xl"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+  </section>
+
+  <!-- ============================================================
+       FOOTER
+       ============================================================ -->
+ <footer class="max-w-screen-2xl mx-auto px-6 py-8 border-t border-slate-200 text-center">
+    
+    <div class="flex justify-center gap-6 mt-3 text-sm text-slate-600">
+      <p class="text-sm text-slate-600" >
+      © 2026 Sykely. 
+    </p>
+      <a href="privacidad.html" class="hover:text-primary transition-colors" data-i18n="footer.politicas">Políticas de Privacidad</a>
+      <a href="terminos_condiciones.html" class="hover:text-primary transition-colors" data-i18n="footer.terminos">Términos y condiciones de uso</a>
+    </div>
+  </footer>
+
+
+</body>
+</html>
